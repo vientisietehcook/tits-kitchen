@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TITS.KITCHEN - P2P 3D Models</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 1px solid #0f0;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: 0 0 20px #0f0;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: #090;
+            font-size: 14px;
+        }
+        
+        .warning {
+            background: #110;
+            border: 1px solid #0f0;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .nav button {
+            background: transparent;
+            border: 1px solid #0f0;
+            color: #0f0;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+        
+        .nav button:hover, .nav button.active {
+            background: #0f0;
+            color: #000;
+            box-shadow: 0 0 10px #0f0;
+        }
+        
+        .section {
+            display: none;
+            margin-top: 30px;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .models {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .models th, .models td {
+            border: 1px solid #0f0;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .models th {
+            background: #020;
+        }
+        
+        .models tr:hover {
+            background: #010;
+        }
+        
+        .magnet {
+            color: #0ff;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        
+        .magnet:hover {
+            color: #fff;
+            text-shadow: 0 0 5px #0ff;
+        }
+        
+        .upload-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin: 20px 0;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #0f0;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            background: #000;
+            border: 1px solid #0f0;
+            color: #0f0;
+            font-family: inherit;
+        }
+        
+        .btn {
+            background: transparent;
+            border: 1px solid #0f0;
+            color: #0f0;
+            padding: 12px 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #0f0;
+            color: #000;
+            box-shadow: 0 0 20px #0f0;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-box {
+            border: 1px solid #0f0;
+            padding: 20px;
+            text-align: center;
+            background: #010;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0ff;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #090;
+            margin-top: 5px;
+        }
+        
+        .info-box {
+            background: #010;
+            border: 1px solid #0f0;
+            padding: 20px;
+            margin: 20px 0;
+            white-space: pre-wrap;
+            font-size: 14px;
+        }
+        
+        .price {
+            color: #ff0;
+            font-weight: bold;
+        }
+        
+        .nodes-list {
+            margin: 20px 0;
+        }
+        
+        .node {
+            border: 1px solid #0f0;
+            padding: 10px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .online { color: #0f0; }
+        .offline { color: #f00; }
+        
+        @media (max-width: 768px) {
+            .logo { font-size: 32px; }
+            .models { font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🔥 TITS.KITCHEN 🔥</div>
+            <div class="tagline">P2P 3D Model Sharing | No Censorship | No Takedowns</div>
+        </div>
+        
+        <div class="warning">
+            ⚠️ This is a P2P network. Files are shared directly between users. Always scan downloads for viruses.
+        </div>
+        
+        <div class="nav">
+            <button class="active" onclick="showSection('browse')">BROWSE</button>
+            <button onclick="showSection('upload')">UPLOAD</button>
+            <button onclick="showSection('nodes')">NODES</button>
+            <button onclick="showSection('how')">HOW TO</button>
+            <button onclick="showSection('api')">API</button>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-value" id="totalModels">1,337</div>
+                <div class="stat-label">TOTAL MODELS</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="activeSeeders">42</div>
+                <div class="stat-label">ACTIVE SEEDERS</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="totalSize">69 TB</div>
+                <div class="stat-label">NETWORK SIZE</div>
+            </div>
+        </div>
+        
+        <!-- Browse Section -->
+        <div class="section active" id="browse">
+            <h2>📦 AVAILABLE MODELS</h2>
+            <table class="models">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Size</th>
+                        <th>Price</th>
+                        <th>Seeders</th>
+                        <th>Magnet Link</th>
+                    </tr>
+                </thead>
+                <tbody id="modelsList">
+                    <!-- Models will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Upload Section -->
+        <div class="section" id="upload">
+            <h2>📤 UPLOAD MODEL</h2>
+            <div class="upload-form">
+                <div class="info-box">
+HOW TO UPLOAD:
+1. Create a torrent of your 3D model files
+2. Add trackers: udp://tracker.opentrackr.org:1337/announce
+3. Start seeding the torrent
+4. Paste the magnet link below
+5. Your model will appear in the list
+                </div>
+                
+                <div class="form-group">
+                    <label>Model Name *</label>
+                    <input type="text" id="modelName" placeholder="Epic Dragon Model">
+                </div>
+                
+                <div class="form-group">
+                    <label>Magnet Link *</label>
+                    <textarea id="magnetLink" rows="3" placeholder="magnet:?xt=urn:btih:..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="category">
+                        <option>Characters</option>
+                        <option>Vehicles</option>
+                        <option>Architecture</option>
+                        <option>Props</option>
+                        <option>Environments</option>
+                        <option>NSFW</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Size (MB)</label>
+                    <input type="number" id="size" placeholder="420">
+                </div>
+                
+                <div class="form-group">
+                    <label>Price (SOL)</label>
+                    <input type="number" id="price" step="0.001" value="0" placeholder="0 for free">
+                </div>
+                
+                <div class="form-group">
+                    <label>Solana Wallet (for payments)</label>
+                    <input type="text" id="wallet" placeholder="Your SOL address (optional)">
+                </div>
+                
+                <button class="btn" onclick="submitModel()">SUBMIT TO NETWORK</button>
+            </div>
+        </div>
+        
+        <!-- Nodes Section -->
+        <div class="section" id="nodes">
+            <h2>🌐 NETWORK NODES</h2>
+            <div class="info-box">
+MIRROR SITES (in case main domain is blocked):
+• tits.kitchen (main)
+• [Will add .onion address]
+• [Will add IPFS gateway]
+• [Will add .i2p address]
+
+Run your own node:
+git clone https://github.com/[coming-soon]/tits-kitchen-node
+            </div>
+            
+            <div class="nodes-list" id="nodesList">
+                <div class="node">
+                    <span>Node #1 - Singapore</span>
+                    <span class="online">● ONLINE</span>
+                </div>
+                <div class="node">
+                    <span>Node #2 - Amsterdam</span>
+                    <span class="online">● ONLINE</span>
+                </div>
+                <div class="node">
+                    <span>Node #3 - Iceland</span>
+                    <span class="online">● ONLINE</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- How To Section -->
+        <div class="section" id="how">
+            <h2>📖 HOW IT WORKS</h2>
+            <div class="info-box">
+THE PIRATE BAY MODEL FOR 3D MODELS:
+
+1. NO HOSTING: We don't host any files. Only magnet links.
+2. P2P SHARING: Files are shared directly between users via BitTorrent
+3. SOLANA PAYMENTS: Optional payments go directly to creators
+4. UNSTOPPABLE: Even if this site goes down, the torrents live on
+
+HOW TO DOWNLOAD:
+1. Click a magnet link
+2. Open in qBittorrent/Transmission/uTorrent
+3. Download starts automatically from seeders
+4. Send SOL to creator if you want to support them
+
+HOW TO STAY SAFE:
+• Use a VPN (Mullvad, ProtonVPN)
+• Scan all downloads with antivirus
+• Only download from trusted uploaders
+• Check comments and ratings
+
+RECOMMENDED TORRENT CLIENTS:
+• qBittorrent (Windows/Mac/Linux) - Free, no ads
+• Transmission (Mac/Linux) - Simple and clean
+• WebTorrent (Browser) - No installation needed
+
+JOIN THE RESISTANCE:
+• Run a mirror site
+• Seed popular models
+• Share the site with others
+• Contribute code on GitHub
+            </div>
+        </div>
+        
+        <!-- API Section -->
+        <div class="section" id="api">
+            <h2>🔌 API ACCESS</h2>
+            <div class="info-box">
+PUBLIC API ENDPOINTS:
+
+GET /api/models.json
+Returns all models in JSON format
+
+GET /api/magnet/{hash}
+Returns magnet link for specific model
+
+POST /api/submit
+Submit new model (requires captcha)
+
+EXAMPLE RESPONSE:
+{
+  "models": [
+    {
+      "id": "abc123",
+      "name": "Dragon Model",
+      "magnet": "magnet:?xt=urn:btih:...",
+      "size": 420690000,
+      "seeders": 12,
+      "price": 0.069,
+      "wallet": "SOL_ADDRESS_HERE"
+    }
+  ]
+}
+
+CORS ENABLED - Build your own frontend!
+Rate limit: 100 requests/minute
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Local storage for models (in production, this would be a real database)
+        let models = JSON.parse(localStorage.getItem('titsModels') || '[]');
+        
+        // Sample data if empty
+        if (models.length === 0) {
+            models = [
+                {
+                    name: "Cyberpunk Character Pack",
+                    category: "Characters",
+                    size: 245,
+                    price: 0.05,
+                    seeders: 8,
+                    magnet: "magnet:?xt=urn:btih:1234567890abcdef&dn=cyberpunk-pack"
+                },
+                {
+                    name: "Medieval Castle Kit",
+                    category: "Architecture",
+                    size: 580,
+                    price: 0,
+                    seeders: 15,
+                    magnet: "magnet:?xt=urn:btih:fedcba0987654321&dn=castle-kit"
+                },
+                {
+                    name: "Sci-Fi Vehicle Collection",
+                    category: "Vehicles",
+                    size: 420,
+                    price: 0.069,
+                    seeders: 4,
+                    magnet: "magnet:?xt=urn:btih:aabbccddeeff0011&dn=scifi-vehicles"
+                }
+            ];
+            localStorage.setItem('titsModels', JSON.stringify(models));
+        }
+        
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+            
+            document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        function renderModels() {
+            const tbody = document.getElementById('modelsList');
+            tbody.innerHTML = models.map(model => `
+                <tr>
+                    <td>${model.name}</td>
+                    <td>${model.category}</td>
+                    <td>${model.size} MB</td>
+                    <td class="price">${model.price > 0 ? model.price + ' SOL' : 'FREE'}</td>
+                    <td>${model.seeders}</td>
+                    <td><a href="${model.magnet}" class="magnet">🧲 MAGNET</a></td>
+                </tr>
+            `).join('');
+            
+            // Update stats
+            document.getElementById('totalModels').textContent = models.length.toString();
+            document.getElementById('activeSeeders').textContent = 
+                models.reduce((sum, m) => sum + m.seeders, 0).toString();
+            
+            const totalGB = models.reduce((sum, m) => sum + m.size, 0) / 1024;
+            document.getElementById('totalSize').textContent = totalGB.toFixed(1) + ' GB';
+        }
+        
+        function submitModel() {
+            const name = document.getElementById('modelName').value;
+            const magnet = document.getElementById('magnetLink').value;
+            const category = document.getElementById('category').value;
+            const size = parseFloat(document.getElementById('size').value) || 0;
+            const price = parseFloat(document.getElementById('price').value) || 0;
+            const wallet = document.getElementById('wallet').value;
+            
+            if (!name || !magnet || !magnet.startsWith('magnet:')) {
+                alert('Name and valid magnet link required!');
+                return;
+            }
+            
+            const newModel = {
+                name,
+                magnet,
+                category,
+                size,
+                price,
+                wallet,
+                seeders: 1,
+                added: new Date().toISOString()
+            };
+            
+            models.unshift(newModel);
+            localStorage.setItem('titsModels', JSON.stringify(models));
+            
+            alert('Model submitted! Start seeding your torrent.');
+            
+            // Clear form
+            document.getElementById('modelName').value = '';
+            document.getElementById('magnetLink').value = '';
+            document.getElementById('size').value = '';
+            document.getElementById('price').value = '0';
+            document.getElementById('wallet').value = '';
+            
+            showSection('browse');
+            renderModels();
+        }
+        
+        // Simulate live updates
+        setInterval(() => {
+            models.forEach(model => {
+                // Randomly change seeder count
+                model.seeders = Math.max(0, model.seeders + Math.floor(Math.random() * 3) - 1);
+            });
+            renderModels();
+        }, 10000);
+        
+        // Initial render
+        renderModels();
+        
+        // Add magnet handler info
+        console.log(`
+╔══════════════════════════════════════╗
+║     TITS.KITCHEN - P2P NETWORK      ║
+║                                      ║
+║  No logs. No tracking. No bullshit.  ║
+║      Just files and freedom.         ║
+╚══════════════════════════════════════╝
+        `);
+    </script>
+</body>
+</html>
